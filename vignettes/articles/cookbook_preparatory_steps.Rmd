@@ -32,15 +32,17 @@ The key required inputs include (described in more detail below):
 - [Misclassified Loans (optional)](#misclassified-loans-optional)
 - [Manual Sector Classification (optional)](#manual-sector-classification-optional)
 
+All `{pacta.loanbook}` functions expect input datasets as R objects (`data.frame` or `tibble`) loaded in memory. They do not require a specific file format on disk, although external providers and examples commonly use `.xlsx` or `.csv` files that are imported into R before running the analysis.
+
 ### Asset-Based Company Data (ABCD)
 
 - Required input
 - External source
-- XLSX file
+- Data frame or tibble in R (commonly read from an XLSX file)
 
 This dataset contains production profiles and emission intensities for companies in climate critical economic sectors: automotive (light-duty vehicles), aviation, cement, coal mining, upstream oil & gas, power generation, and steel. Typically sourced from third-party providers, it can also be self-prepared or supplemented with additional entries.
 
-The ABCD dataset must be a `.xlsx` file that contains the following columns:
+The ABCD dataset must be a data frame (or tibble) loaded in R that contains the following columns. It is commonly read from a `.xlsx` file delivered by a provider such as Asset Impact, though any source format loaded into this structure works:
 
 ```{r cols_abcd, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(abcd_demo)
@@ -54,7 +56,7 @@ For details on the required structure of this dataset, refer to the [ABCD data d
 
 - Required input(s)
 - External source
-- CSV file(s)
+- Data frame(s) or tibble(s) in R (commonly read from CSV files)
 
 #### Sectors with Technology-Level Pathways
 
@@ -62,7 +64,7 @@ For sectors with technology-level trajectories, the dataset provides Sectoral Ma
 
 A more detailed explanation of the market share approach can be found [here](cookbook_metrics.html#market-share-approach).
 
-The Target Market Share Scenario dataset must be a CSV file and include the following columns:
+The Target Market Share Scenario dataset must be a data frame (or tibble) loaded in R and include the following columns:
 
 ```{r cols_tms_scenario, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(scenario_demo_2020)
@@ -76,7 +78,7 @@ For sectors without technology-level pathways, PACTA applies the Sectoral Decarb
 
 A more detailed explanation of the sectoral decarbonization approach can be found [here](cookbook_metrics.html#sectoral-decarbonization-approach)
 
-The SDA scenario dataset must be a `.csv` file that contains the following columns:
+The SDA scenario dataset must be a data frame (or tibble) loaded in R that contains the following columns:
 
 ```{r cols_sda_scenario, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(co2_intensity_scenario_demo)
@@ -97,11 +99,11 @@ While the raw input values of the scenarios are based on models from external th
 
 - Required input
 - User-prepared
-- CSV file
+- Data frame or tibble in R (commonly read from a CSV or XLSX file)
 
 The loan book is the financial dataset to be analyzed, detailing the loans provided to companies. Banks can source this data from their internal systems.
 
-The raw loan book must be prepared as CSV files and include, at a minimum, the following columns:
+The raw loan book must be a data frame (or tibble) loaded in R and include, at a minimum, the following columns:
 
 ```{r cols_raw_loanbooks, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(loanbook_demo)
@@ -165,9 +167,9 @@ If you cannot obtain sector classification codes for the version of the sector c
 
 - Optional input
 - User-prepared
-- CSV file
+- Data frame or tibble in R (commonly read from a CSV file)
 
-The misclassified loans CSV file should contain a single column, `id_loan`, and be structured as follows:
+The misclassified loans dataset should be a data frame (or tibble) loaded in R containing a single column, `id_loan`, structured as follows:
 
 ```{r, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(tibble::tibble(id_loan = "x"))
@@ -179,15 +181,15 @@ Users can provide a list of loans that were misclassified in the raw loan book. 
 
 - optional input
 - self-prepared
-- CSV file
+- Data frame or tibble in R (commonly read from a CSV file)
 
-The manual sector classification dataset must be prepared as a CSV file and contain the following columns:
+The manual sector classification dataset must be a data frame (or tibble) loaded in R and contain the following columns:
 
 ```{r cols_manual_sector_classifications, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(sector_classifications)
 ```
 
-In case the user cannot obtain sector classification codes of any of the classification systems featured in [`sector_classifications`](data_classification.html#sector-classifications-dataset) (currently the following classification systems are featured: `r unique(sector_classifications$code_system)`), the user can provide a manually created sector classification file for matching the loan book to the ABCD instead. Generally, any such manually prepared sector classification file must follow the format of [`sector_classifications`](data_classification.html#sector-classifications-dataset). It is recommended to use the built in sector classifications if possible, as mapping your own sector classification to the PACTA sectors can be complex and time consuming.
+In case the user cannot obtain sector classification codes of any of the classification systems featured in [`sector_classifications`](data_classification.html#sector-classifications-dataset) (currently the following classification systems are featured: `r unique(sector_classifications$code_system)`), the user can provide a manually created sector classification dataset for matching the loan book to the ABCD instead. Generally, any such manually prepared sector classification dataset must follow the structure of [`sector_classifications`](data_classification.html#sector-classifications-dataset). It is recommended to use the built in sector classifications if possible, as mapping your own sector classification to the PACTA sectors can be complex and time consuming.
 
 ## Required Software
 
