@@ -75,7 +75,7 @@ writexl::write_xlsx(
 )
 ```
 
-Typically, these data files are stored in XLS files on your computer. As an example, they could be imported as in the code below using the `{readxl}` package, however, if you use custom data that does not strictly follow the format as defined in [the previous section](cookbook_preparatory_steps.html), you may need to adjust the import code and/or do some data manipulation in R after importing.
+The `{pacta.loanbook}` functions expect input datasets as data frames (or tibbles) loaded in R, regardless of how they are stored on disk. Typically, these datasets are stored in `.xlsx` or `.csv` files on your computer. As an example, they could be imported as in the code below using the `{readxl}` package, however, if you use custom data that does not strictly follow the column structure defined in [the previous section](cookbook_preparatory_steps.html), you may need to adjust the import code and/or do some data manipulation in R after importing.
 
 ```{r, R.options = list(width = 400)}
 loanbook <- readxl::read_excel(path = file.path(tempdir(), "loanbook.xlsx"))
@@ -242,13 +242,13 @@ In practice, if a company has a sector code with `borderline` is `TRUE` and *is*
 
 If you can obtain sector codes in any one of those classification systems for your loan book, it is strongly recommended using them. If you do not have your loans mapped to any of these systems, you can either run the matching without a sector classification (see above), or you can use a custom sector classification system.
 
-If you want to use your own custom sector classification system, you will need to create a file that follows the same structure as the sector classification files in `sector_classifications`, that is, the file needs to contain the following columns (of the following types):
+If you want to use your own custom sector classification system, you will need to provide a dataset (such as a data frame or tibble read from a file) that follows the same structure as `sector_classifications`, that is, it needs to contain the following columns (of the following types):
 
 ```{r cols_custom_sector_classification, echo = FALSE, results = 'asis'}
 pacta.loanbook:::list_col_names_and_types(sector_classifications)
 ```
 
-Please notice that when manually preparing a custom sector classification file, you need to decide for every code of your mapping system which PACTA sector the code maps to. This requires the system to be relatively granular to capture the nuances of the supply chains of the companies in your loan book. As discussed above, any sector code that is not unambiguously in scope or out of scope for a given PACTA sector should be marked `TRUE` in the `borderline` column. Any sector code that is clearly not in scope should be marked `FALSE` and receive the sector value `not in scope`. Any sector code that is clearly in scope should be marked `FALSE` for `borderline` and receive the PACTA sector value that it maps to in the `sector` column.
+Please notice that when manually preparing a custom sector classification dataset, you need to decide for every code of your mapping system which PACTA sector the code maps to. This requires the system to be relatively granular to capture the nuances of the supply chains of the companies in your loan book. As discussed above, any sector code that is not unambiguously in scope or out of scope for a given PACTA sector should be marked `TRUE` in the `borderline` column. Any sector code that is clearly not in scope should be marked `FALSE` and receive the sector value `not in scope`. Any sector code that is clearly in scope should be marked `FALSE` for `borderline` and receive the PACTA sector value that it maps to in the `sector` column.
 
 For a code example how to implement your own sector classification system, see the [sector classification example in the match_name reference](https://rmi-pacta.github.io/pacta.loanbook/reference/match_name.html#ref-examples).
 
